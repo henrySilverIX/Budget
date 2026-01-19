@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.MercadoWindow"
+        Width="900" Height="520"
+        Title="Mercados"
+        x:DataType="vm:MercadoViewModel">
+
+    <Window.DataContext>
+        <vm:MercadoViewModel/>
+    </Window.DataContext>
+
+    <StackPanel Margin="10" Spacing="8">
+        
+        <!--Caixas de texto-->
+        <TextBlock Text="Novo mercado" FontWeight="Bold"/>
+        <TextBox Watermark="Nome" Text="{Binding NovoNome, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox Watermark="Endereço (opcional)" Text="{Binding NovoEndereco, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!--Botões-->
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Adicionar" Command="{Binding AdicionarCommand}" />
+            <Button Content="Remover selecionado" Command="{Binding RemoverCommand}" />
+            <Button Content="Salvar" Command="{Binding SalvarCommand}"/>
+        </StackPanel>
+
+        <TextBlock Text="Mercados cadastrados" Margin="0,10,0,0" FontWeight="Bold"/>
+
+        <ListBox ItemsSource="{Binding Mercados}"
+                 SelectedItem="{Binding MercadoSelecionado}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Nome}" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding Endereco}" Opacity="0.7"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </StackPanel>
+</Window>

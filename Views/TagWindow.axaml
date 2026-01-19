@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.TagWindow"
+        Title="Tags e Tipos de Tag"
+        Width="900" Height="520"
+        x:DataType="vm:TagTipoTagViewModel">
+
+  <Window.DataContext>
+    <vm:TagTipoTagViewModel/>
+  </Window.DataContext>
+
+  <Grid ColumnDefinitions="2*,2*" Margin="12" ColumnSpacing="20">
+
+    <!-- Coluna TipoTag -->
+    <StackPanel Grid.Column="0" Spacing="8">
+      <TextBlock Text="Tipos de Tag" FontWeight="Bold"/>
+      <TextBox Text="{Binding NomeTipo, UpdateSourceTrigger=PropertyChanged}" 
+               Watermark="Nome do tipo"/>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Adicionar tipo"
+                Command="{Binding AdicionarTipoCommand}"/>
+        <Button Content="Atualizar tipo"
+                Command="{Binding AtualizarTipoCommand}"/>
+        <Button Content="Remover selecionado"
+                Command="{Binding RemoverTipoCommand}"/>
+      </StackPanel>
+      <ListBox ItemsSource="{Binding Tipos}"
+               SelectedItem="{Binding TipoSelecionado}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Nome}"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </StackPanel>
+
+    <!-- Coluna Tag -->
+    <StackPanel Grid.Column="1" Spacing="8">
+      <TextBlock Text="Tags do tipo selecionado" FontWeight="Bold"/>
+      <TextBox Text="{Binding NomeTag, UpdateSourceTrigger=PropertyChanged}"
+               Watermark="Nome da tag"/>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Adicionar tag"
+                Command="{Binding AdicionarTagCommand}"/>
+        <Button Content="Atualizar tag"
+                Command="{Binding AtualizarTagCommand}"/>
+        <Button Content="Remover selecionada"
+                Command="{Binding RemoverTagCommand}"/>
+      </StackPanel>
+      <ListBox ItemsSource="{Binding Tags}"
+               SelectedItem="{Binding TagSelecionada}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Nome}"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </StackPanel>
+
+  </Grid>
+</Window>

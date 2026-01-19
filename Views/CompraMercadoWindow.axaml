@@ -1,0 +1,142 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.CompraMercadoWindow"
+        Width="900"
+        Height="520"
+        Title="Compra de Mercado"
+        x:DataType="vm:CompraMercadoViewModel">
+
+  <Window.DataContext>
+    <vm:CompraMercadoViewModel/>
+  </Window.DataContext>
+
+  <Grid Margin="12" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,*,Auto" ColumnSpacing="16" RowSpacing="12">
+
+    <!-- Cabeçalho -->
+    <StackPanel Grid.Row="0" Spacing="6" Grid.ColumnSpan="2">
+        <TextBlock Text="Nova compra" FontWeight="Bold" FontSize="18"/>
+        <TextBlock Text="Conta:" VerticalAlignment="Center"/>
+        <ComboBox Width="320"
+                  ItemsSource="{Binding Contas}"
+                  SelectedItem="{Binding ContaSelecionada}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Nome}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <TextBlock Text="Mercado:" VerticalAlignment="Center"/>
+            <ComboBox Width="320"
+                        ItemsSource="{Binding Mercados}"
+                        SelectedItem="{Binding MercadoSelecionado}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Nome}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <TextBlock Text="Total:" Margin="20,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding TotalCompra}" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+    </StackPanel>
+
+    <!-- Seleção Produto Base / Variante -->
+    <!-- Produto -->
+    <Border Grid.Row="1" Grid.Column="0" BorderThickness="1" Padding="10" CornerRadius="6">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Produto" FontWeight="Bold"/>
+
+        <TextBlock Text="Produto base"/>
+        <ComboBox ItemsSource="{Binding ProdutosBase}"
+                  SelectedItem="{Binding ProdutoBaseSelecionado}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Nome}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Variante (filtrada pelo produto base)"/>
+        <ComboBox ItemsSource="{Binding VariantesFiltradas}"
+                  SelectedItem="{Binding VarianteSelecionada}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock>
+                <Run Text="{Binding Marca}"/>
+                <Run Text=" "/>
+                <Run Text="{Binding Quantidade}"/>
+                <Run Text=" "/>
+                <Run Text="{Binding Unidade}"/>
+              </TextBlock>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+    </Border>
+
+    <!-- Item -->
+    <Border Grid.Row="1" Grid.Column="1" BorderThickness="1" Padding="10" CornerRadius="6">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Item" FontWeight="Bold"/>
+
+        <TextBlock Text="Preço unitário (R$)"/>
+        <TextBox Text="{Binding PrecoUnitAtual, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Text="Data da compra:" VerticalAlignment="Center"/>
+        <DatePicker SelectedDate="{Binding DataCompra}" Width="160"/> 
+
+        <TextBlock Text="Quantidade"/>
+        <TextBox Text="{Binding QuantidadeAtual, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Button Content="Adicionar item"
+                Command="{Binding AdicionarItemCommand}"
+                Margin="0,6,0,0"/>
+
+                
+        <Button Content="Atualizar item selecionado"
+                Command="{Binding AtualizarItemCommand}"
+                Margin="0,6,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Itens da compra -->
+    <Border Grid.Row="2" Grid.ColumnSpan="2" BorderThickness="1" Padding="10" CornerRadius="6">
+      <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+        <TextBlock Text="Itens da compra" FontWeight="Bold"/>
+
+        <ListBox Grid.Row="1"
+                ItemsSource="{Binding Itens}"
+                SelectedItem="{Binding ItemSelecionado}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid ColumnDefinitions="2*,*,*,*" ColumnSpacing="10">
+                <TextBlock Grid.Column="0">
+                  <Run Text="{Binding Variante.Marca}"/>
+                  <Run Text=" "/>
+                  <Run Text="{Binding Variante.Quantidade}"/>
+                  <Run Text=" "/>
+                  <Run Text="{Binding Variante.Unidade}"/>
+                </TextBlock>
+                <TextBlock Grid.Column="1" Text="{Binding PrecoUnit}"/>
+                <TextBlock Grid.Column="2" Text="{Binding Quantidade}"/>
+                <TextBlock Grid.Column="3" Text="{Binding Total}" FontWeight="Bold"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Content="Remover item"
+                  Command="{Binding RemoverItemCommand}"/>
+          <Button Content="Salvar compra"
+                  Command="{Binding SalvarCompraCommand}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+
+  </Grid>
+</Window>

@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="OrcamentoApp.Views.MainWindow"
+        Title="OrcamentoApp"
+        Width="900" Height="520">
+
+  <StackPanel Margin="12" Spacing="10">
+    <TextBlock Text="Orçamento" FontSize="20" FontWeight="Bold"/>
+
+    <Button Content="Categorias" Click="AbrirCategorias_Click"/>
+    <Button Content="Mercados" Click="AbrirMercados_Click"/>
+    <Button Content="Produtos" Click="AbrirProdutos_Click"/>
+    <Button Content="Compra de Mercado" Click="AbrirCompraMercado_Click"/>
+    <Button Content="Orçamento Mensal" Click="AbrirOrcamento_Click"/>
+    <Button Content="Conta" Click="AbrirContas_Click"/>
+    <Button Content="Tag" Click="AbrirTags_Click"/>
+    <Button Content="Lançamentos" Grid.Row="5" Grid.Column="0" Margin="0,5" HorizontalAlignment="Left" Click="AbrirLancamentos_Click"/>
+
+  </StackPanel>
+
+</Window>
+

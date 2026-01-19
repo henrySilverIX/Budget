@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.LancamentoWindow"
+        Title="Lançamentos"
+        Width="860" Height="520"
+        x:DataType="vm:LancamentoViewModel">
+
+  <Window.DataContext>
+    <vm:LancamentoViewModel/>
+  </Window.DataContext>
+
+  <Grid Margin="12" RowDefinitions="Auto,*" RowSpacing="12">
+    <!-- Cabeçalho de filtros -->
+    <Border Padding="10" CornerRadius="6" BorderThickness="1">
+      <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*" ColumnSpacing="10">
+        <TextBlock Text="Ano" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="1"
+                  ItemsSource="{Binding Anos}"
+                  SelectedItem="{Binding Ano}"
+                  Width="100"/>
+
+        <TextBlock Grid.Column="2" Text="Mês" VerticalAlignment="Center"/>
+        <ComboBox Grid.Column="3"
+                  ItemsSource="{Binding Meses}"
+                  SelectedItem="{Binding Mes}"
+                  Width="80"/>
+      </Grid>
+    </Border>
+
+    <!-- Lista de lançamentos -->
+    <Border Grid.Row="1" Padding="10" CornerRadius="6" BorderThickness="1">
+      <Grid RowDefinitions="*,Auto" RowSpacing="10">
+        <ListBox ItemsSource="{Binding Lancamentos}"
+                 SelectedItem="{Binding LancamentoSelecionado}"
+                 Grid.Row="0">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Padding="6">
+                <Grid ColumnDefinitions="Auto,150,120,120,*,Auto" ColumnSpacing="8">
+                  <TextBlock Grid.Column="0" Text="{Binding Data, StringFormat=dd/MM/yyyy}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding CategoriaNome}"/>
+                  <TextBlock Grid.Column="2" Text="{Binding ContaNome}"/>
+                  <TextBlock Grid.Column="3" Text="{Binding TagNome}"/>
+                  <TextBlock Grid.Column="4">
+                    <Run Text="{Binding Descricao}"/>
+                    <Run Text=" ("/>
+                    <Run Text="{Binding TipoDescricao}"/>
+                    <Run Text=")"/>
+                  </TextBlock>
+                  <TextBlock Grid.Column="5"
+                             Text="{Binding ValorTotal, StringFormat=R$ {0:N2}}"
+                             HorizontalAlignment="Right"
+                             FontWeight="Bold"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Content="Remover selecionado" Command="{Binding RemoverLancamentoCommand}"/>
+          <Button Content="Editar selecionado" Command="{Binding AtualizarLancamentoCommand}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

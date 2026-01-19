@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.ProdutoWindow"
+        x:DataType="vm:ProdutoViewModel"
+        Width="900" Height="520"
+        Title="Produtos">
+
+  <Window.DataContext>
+    <vm:ProdutoViewModel/>
+  </Window.DataContext>
+
+  <Grid Margin="12" ColumnDefinitions="*,2*" RowDefinitions="Auto,*" ColumnSpacing="12">
+
+    <!-- Coluna esquerda: ProdutoBase -->
+    <StackPanel Grid.Column="0" Spacing="8">
+      <TextBlock Text="Produtos (base)" FontWeight="Bold"/>
+
+      <TextBox Watermark="Ex: Arroz" Text="{Binding NovoProdutoBaseNome, UpdateSourceTrigger=PropertyChanged}"/>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Adicionar" Command="{Binding AdicionarProdutoBaseCommand}"/>
+        <Button Content="Remover" Command="{Binding RemoverProdutoBaseCommand}"/>
+      </StackPanel>
+
+      <ListBox ItemsSource="{Binding ProdutosBase}"
+               SelectedItem="{Binding ProdutoBaseSelecionado}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Nome}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </StackPanel>
+
+    <!-- Coluna direita: Variantes -->
+    <StackPanel Grid.Column="1" Spacing="8">
+      <TextBlock Text="Variantes do produto selecionado" FontWeight="Bold"/>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBox Width="220" Watermark="Marca (opcional)" Text="{Binding Marca, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBox Width="140" Watermark="Unidade (ex: kg)" Text="{Binding Unidade, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBox Width="140" Watermark="Qtd (ex: 5)" Text="{Binding Quantidade, UpdateSourceTrigger=PropertyChanged}"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="Adicionar variante" Command="{Binding AdicionarVarianteCommand}"/>
+        <Button Content="Remover variante" Command="{Binding RemoverVarianteCommand}"/>
+        <Button Content="Atualizar variante" Command="{Binding AtualizarVarianteCommand}"/>
+        <Button Content="Escolher imagem" Click="EscolherImagem_Click"/>
+      </StackPanel>
+
+      <ListBox ItemsSource="{Binding Variantes}"
+          SelectedItem="{Binding VarianteSelecionada}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Image Width="48" Height="48"
+                    Source="{Binding ImagemBitmap}"
+                    Stretch="UniformToFill"/>
+
+              <StackPanel>
+                <TextBlock>
+                  <Run Text="{Binding Marca}"/>
+                  <Run Text=" "/>
+                  <Run Text="{Binding Quantidade}"/>
+                  <Run Text=" "/>
+                  <Run Text="{Binding Unidade}"/>
+                </TextBlock>
+              </StackPanel>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+
+    </StackPanel>
+  </Grid>
+</Window>

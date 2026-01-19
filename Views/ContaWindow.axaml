@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OrcamentoApp.ViewModels"
+        x:Class="OrcamentoApp.Views.ContaWindow"
+        Title="Contas"
+        Width="400" Height="400"
+        x:DataType="vm:ContaViewModel">
+
+  <Window.DataContext>
+    <vm:ContaViewModel/>
+  </Window.DataContext>
+
+  <StackPanel Margin="10" Spacing="8">
+
+    <TextBlock Text="Nova conta" FontWeight="Bold"/>
+    <TextBox Text="{Binding Nome, UpdateSourceTrigger=PropertyChanged}" Watermark="Nome da conta"/>
+
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="Adicionar"
+              Command="{Binding AdicionarCommand}"/>
+      <Button Content="Atualizar"
+              Command="{Binding AtualizarCommand}"/>
+      <Button Content="Remover selecionada"
+              Command="{Binding RemoverCommand}"/>
+    </StackPanel>
+
+    <TextBlock Text="Contas cadastradas" Margin="0,12,0,0" FontWeight="Bold"/>
+
+    <ListBox ItemsSource="{Binding Contas}"
+             SelectedItem="{Binding ContaSelecionada}">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <TextBlock Text="{Binding Nome}"/>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+  </StackPanel>
+</Window>
